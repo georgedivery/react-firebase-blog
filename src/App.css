@@ -1,0 +1,90 @@
+.page {
+  width: min(900px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 56px 0 72px;
+}
+
+.hero {
+  margin-bottom: 40px;
+}
+
+.eyebrow {
+  margin-bottom: 12px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #9a3412;
+}
+
+.intro {
+  max-width: 640px;
+}
+
+.posts-section {
+  display: grid;
+  gap: 20px;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+}
+
+.section-heading span {
+  color: #6b7280;
+  font-size: 0.95rem;
+}
+
+.posts-list {
+  display: grid;
+  gap: 16px;
+}
+
+.post-card {
+  padding: 22px;
+  border: 1px solid #e5e7eb;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+}
+
+.post-card h3 {
+  margin: 0 0 10px;
+  font-size: 1.35rem;
+}
+
+.post-card p {
+  margin: 0;
+}
+
+.post-date {
+  margin-bottom: 10px;
+  font-size: 0.9rem;
+  color: #6b7280;
+}
+
+.read-more {
+  margin-top: 16px;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: #111827;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+@media (max-width: 640px) {
+  .page {
+    width: min(100% - 24px, 900px);
+    padding: 36px 0 48px;
+  }
+
+  .section-heading {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
