@@ -1,16 +1,63 @@
-# React + Vite
+# React + Firebase Blog
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A small learning project — a simple blog built with React and Firebase. The goal is to practice working with Firebase services (Auth, Firestore, Storage) inside a real React app, step by step.
 
-Currently, two official plugins are available:
+## What it does
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Home page** — loads and displays posts from Firestore
+- **Post page** — shows the full content of a single post
+- **Admin panel** — protected by Firebase Auth (email/password login)
+  - Add new posts with a title, excerpt, date, cover image, and rich text content
+  - View and delete existing posts
+- **404 page** — handles unknown routes
 
-## React Compiler
+## Tech stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| Tool | Purpose |
+|------|---------|
+| React 19 | UI framework |
+| Vite | Dev server and build tool |
+| React Router v7 | Client-side routing |
+| Firebase Auth | Admin login / logout |
+| Firebase Firestore | Storing posts |
+| Firebase Storage | Uploading cover images |
+| Firebase Hosting | Deployment |
+| Quill | Rich text editor for post content |
+| react-datepicker | Date picker for publish date |
+| date-fns | Date formatting |
 
-## Expanding the ESLint configuration
+## Project structure
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```
+src/
+  firebase.js          # Firebase app init (Auth, Firestore, Storage)
+  App.jsx              # Routes
+  pages/
+    HomePage.jsx       # Post listing
+    PostPage.jsx       # Single post view
+    AdminPage.jsx      # Admin panel with login + tabs
+    NotFoundPage.jsx   # 404
+  components/
+    SiteHeader.jsx
+    admin/
+      AdminSidebar.jsx
+      AdminInfoPanel.jsx   # Login / logout form
+      AddPostPanel.jsx     # New post form
+      MyPostsPanel.jsx     # Post list with delete
+      RichTextEditor.jsx   # Quill wrapper
+```
+
+## Running locally
+
+```bash
+npm install
+npm run dev
+```
+
+## Deploying
+
+```bash
+npm run deploy
+```
+
+Builds the app and deploys to Firebase Hosting.
