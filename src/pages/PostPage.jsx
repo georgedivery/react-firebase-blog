@@ -70,6 +70,10 @@ function PostPage() {
           <p className="post-excerpt">{post.excerpt}</p>
         </header>
 
+        {post.imageUrl ? (
+          <img src={post.imageUrl} alt={post.title} className="post-page-image" />
+        ) : null}
+
         <div
           className="post-content"
           dangerouslySetInnerHTML={{ __html: post.content }}

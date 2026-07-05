@@ -9,6 +9,7 @@ function AddPostPanel({
   setExcerpt,
   content,
   setContent,
+  setImageFile,
   date,
   setDate,
   handleCreatePost,
@@ -46,6 +47,12 @@ function AddPostPanel({
           placeholder="Short excerpt"
           value={excerpt}
           onChange={(event) => setExcerpt(event.target.value)}
+        />
+
+        <input
+          type="file"
+          accept="image/*"
+          onChange={(event) => setImageFile(event.target.files?.[0] || null)}
         />
 
         <RichTextEditor

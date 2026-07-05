@@ -19,7 +19,10 @@ import {
   doc,
   getDocs,
 } from "firebase/firestore";
-import { auth, db } from "../firebase";
+import { getDownloadURL, ref, uploadBytes } from "firebase/storage";
+import { auth, db, storage } from "../firebase";
+
+const MAX_IMAGE_SIZE = 100 * 1024;
 
 const adminTabs = [
   { id: "info", label: "Info" },
@@ -38,6 +41,7 @@ function AdminPage() {
   const [excerpt, setExcerpt] = useState("");
   const [content, setContent] = useState("");
   const [date, setDate] = useState(null);
+  const [imageFile, setImageFile] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [posts, setPosts] = useState([]);
   const [isPostsLoading, setIsPostsLoading] = useState(true);
@@ -101,14 +105,32 @@ function AdminPage() {
       return;
     }
 
+    if (imageFile && imageFile.size > MAX_IMAGE_SIZE) {
+      window.alert("Image must be 100 KB or smaller.");
+      return;
+    }
+
     setIsSubmitting(true);
 
     try {
+      let imageUrl = "";
+
+      if (imageFile) {
+        const imageRef = ref(
+          storage,
+          `blog-images/${Date.now()}-${imageFile.name}`,
+        );
+
+        await uploadBytes(imageRef, imageFile);
+        imageUrl = await getDownloadURL(imageRef);
+      }
+
       await addDoc(collection(db, "posts"), {
         title,
         excerpt,
         content,
         date: date ? date.toLocaleDateString("en-GB") : "",
+        imageUrl,
       });
 
       const postsSnapshot = await getDocs(collection(db, "posts"));
@@ -122,6 +144,7 @@ function AdminPage() {
       setExcerpt("");
       setContent("");
       setDate(null);
+      setImageFile(null);
     } finally {
       setIsSubmitting(false);
     }
@@ -182,6 +205,7 @@ function AdminPage() {
               setExcerpt={setExcerpt}
               content={content}
               setContent={setContent}
+              setImageFile={setImageFile}
               date={date}
               setDate={setDate}
               handleCreatePost={handleCreatePost}

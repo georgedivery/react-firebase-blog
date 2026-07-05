@@ -458,6 +458,11 @@
     box-shadow 0.2s ease;
 }
 
+.post-form input[type="file"] {
+  padding: 12px 14px;
+  background: #f8fbff;
+}
+
 .post-form textarea {
   min-height: 180px;
   resize: vertical;
@@ -675,6 +680,14 @@
   box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
 }
 
+.post-card-image {
+  width: 100%;
+  height: 220px;
+  margin-bottom: 16px;
+  border-radius: 14px;
+  object-fit: cover;
+}
+
 .post-card h3 {
   margin: 0 0 10px;
   font-size: 1.35rem;
@@ -705,6 +718,15 @@
   margin-bottom: 28px;
   padding-bottom: 24px;
   border-bottom: 1px solid #e5e7eb;
+}
+
+.post-page-image {
+  width: 100%;
+  max-height: 440px;
+  margin-bottom: 28px;
+  border-radius: 20px;
+  object-fit: cover;
+  box-shadow: 0 16px 36px rgba(15, 23, 42, 0.08);
 }
 
 .post-page .post-date {

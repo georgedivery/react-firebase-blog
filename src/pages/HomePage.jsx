@@ -52,6 +52,13 @@ function HomePage() {
           ) : (
             posts.map((post) => (
               <article key={post.id} className="post-card">
+                {post.imageUrl ? (
+                  <img
+                    src={post.imageUrl}
+                    alt={post.title}
+                    className="post-card-image"
+                  />
+                ) : null}
                 <p className="post-date">{post.date}</p>
                 <h3>{post.title}</h3>
                 <p>{post.excerpt}</p>
