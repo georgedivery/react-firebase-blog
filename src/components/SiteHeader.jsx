@@ -23,39 +23,37 @@ function SiteHeader() {
         My Blog
       </NavLink>
 
-      <nav className="site-nav">
-        <NavLink
-          to="/"
-          className={({ isActive }) =>
-            isActive ? "nav-link nav-link-active" : "nav-link"
-          }
-        >
-          Home
-        </NavLink>
-        <NavLink
-          to="/admin"
-          className={({ isActive }) =>
-            isActive ? "nav-link nav-link-active" : "nav-link"
-          }
-        >
-          Admin
-        </NavLink>
-      </nav>
+      <div className="header-right">
+        <nav className="site-nav">
+          <NavLink
+            to="/"
+            className={({ isActive }) =>
+              isActive ? "nav-link nav-link-active" : "nav-link"
+            }
+          >
+            Home
+          </NavLink>
+        </nav>
 
-      <div className="header-actions">
-        {isAuthLoading ? (
-          <span className="header-status">Checking...</span>
-        ) : user ? (
-          <NavLink to="/admin" className="profile-link" aria-label="Admin profile">
-            <span className="profile-icon">
-              {user.email?.charAt(0).toUpperCase() || "A"}
-            </span>
-          </NavLink>
-        ) : (
-          <NavLink to="/admin" className="login-link">
-            Log in
-          </NavLink>
-        )}
+        <div className="header-actions">
+          {isAuthLoading ? (
+            <span className="header-status">Checking...</span>
+          ) : user ? (
+            <NavLink
+              to="/admin"
+              className="profile-link"
+              aria-label="Admin profile"
+            >
+              <span className="profile-icon">
+                {user.email?.charAt(0).toUpperCase() || "A"}
+              </span>
+            </NavLink>
+          ) : (
+            <NavLink to="/admin" className="login-link">
+              Log in
+            </NavLink>
+          )}
+        </div>
       </div>
     </header>
   );

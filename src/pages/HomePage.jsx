@@ -1,5 +1,6 @@
 import { collection, getDocs } from "firebase/firestore";
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 
 import SiteHeader from "../components/SiteHeader";
 import { db } from "../firebase";
@@ -54,9 +55,9 @@ function HomePage() {
                 <p className="post-date">{post.date}</p>
                 <h3>{post.title}</h3>
                 <p>{post.excerpt}</p>
-                <button type="button" className="read-more">
+                <Link to={`/post/${post.id}`} className="read-more">
                   Read more
-                </button>
+                </Link>
               </article>
             ))
           )}

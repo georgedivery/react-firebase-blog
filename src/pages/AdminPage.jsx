@@ -6,9 +6,19 @@ import {
   signOut,
 } from "firebase/auth";
 
+import AdminSidebar from "../components/admin/AdminSidebar";
+import AdminInfoPanel from "../components/admin/AdminInfoPanel";
+import AddPostPanel from "../components/admin/AddPostPanel";
+import MyPostsPanel from "../components/admin/MyPostsPanel";
 import SiteHeader from "../components/SiteHeader";
 import "react-datepicker/dist/react-datepicker.css";
-import { addDoc, collection, getDocs } from "firebase/firestore";
+import {
+  addDoc,
+  collection,
+  deleteDoc,
+  doc,
+  getDocs,
+} from "firebase/firestore";
 import { auth, db } from "../firebase";
 
 const adminTabs = [
@@ -106,6 +116,20 @@ function AdminPage() {
     }
   };
 
+  const handleDeletePost = async (postId) => {
+    const isConfirmed = window.confirm("Delete this post?");
+
+    if (!isConfirmed) {
+      return;
+    }
+
+    await deleteDoc(doc(db, "posts", postId));
+
+    setPosts((currentPosts) =>
+      currentPosts.filter((post) => post.id !== postId),
+    );
+  };
+
   return (
     <main className="page">
       <SiteHeader />
@@ -119,149 +143,47 @@ function AdminPage() {
       </header>
 
       <section className="admin-layout">
-        <aside className="admin-sidebar">
-          <p className="admin-sidebar-label">Admin navigation</p>
-
-          <nav className="admin-sidebar-nav">
-            {adminTabs.map((tab) => (
-              <button
-                key={tab.id}
-                type="button"
-                className={
-                  activeTab === tab.id
-                    ? "admin-sidebar-button admin-sidebar-button-active"
-                    : "admin-sidebar-button"
-                }
-                onClick={() => setActiveTab(tab.id)}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </nav>
-        </aside>
+        <AdminSidebar
+          tabs={adminTabs}
+          activeTab={activeTab}
+          onTabChange={setActiveTab}
+        />
 
         <div className="admin-content">
           {activeTab === "info" ? (
-            <section className="login-section admin-content-panel">
-              <h2>Admin Login</h2>
-              <p className="login-copy">
-                Use your admin account to create and manage blog posts.
-              </p>
-
-              {isAuthLoading ? (
-                <p className="login-status">Checking session...</p>
-              ) : user ? (
-                <div className="admin-panel-preview">
-                  <p className="admin-badge">Admin session active</p>
-                  <p className="admin-email">Logged in as {user.email}</p>
-                  <p className="admin-note">
-                    You are ready to create and review posts.
-                  </p>
-                  <button
-                    type="button"
-                    className="logout-button"
-                    onClick={handleLogout}
-                  >
-                    Log out
-                  </button>
-                </div>
-              ) : (
-                <form className="login-form" onSubmit={handleLogin}>
-                  <input
-                    type="email"
-                    placeholder="Email"
-                    value={email}
-                    onChange={(event) => setEmail(event.target.value)}
-                  />
-
-                  <input
-                    type="password"
-                    placeholder="Password"
-                    value={password}
-                    onChange={(event) => setPassword(event.target.value)}
-                  />
-
-                  <button type="submit">Log in</button>
-                </form>
-              )}
-            </section>
+            <AdminInfoPanel
+              isAuthLoading={isAuthLoading}
+              user={user}
+              email={email}
+              password={password}
+              setEmail={setEmail}
+              setPassword={setPassword}
+              handleLogin={handleLogin}
+              handleLogout={handleLogout}
+            />
           ) : null}
 
           {activeTab === "add-post" ? (
-            <section className="create-new-post-section admin-content-panel">
-              <div className="admin-panel-heading">
-                <h2>Add Post</h2>
-                <p>Write a new post and publish it to your home page feed.</p>
-              </div>
-
-              <form className="post-form" onSubmit={handleCreatePost}>
-                <input
-                  type="text"
-                  placeholder="Post title"
-                  value={title}
-                  onChange={(event) => setTitle(event.target.value)}
-                />
-
-                <DatePicker
-                  selected={date}
-                  onChange={(selectedDate) => setDate(selectedDate)}
-                  dateFormat="dd.MM.yyyy"
-                  placeholderText="Publish date"
-                  className="date-picker-input"
-                  wrapperClassName="date-picker-wrapper"
-                  calendarClassName="blog-datepicker"
-                  popperClassName="blog-datepicker-popper"
-                  showPopperArrow={false}
-                />
-
-                <input
-                  type="text"
-                  placeholder="Short excerpt"
-                  value={excerpt}
-                  onChange={(event) => setExcerpt(event.target.value)}
-                />
-
-                <textarea
-                  placeholder="Post content"
-                  value={content}
-                  onChange={(event) => setContent(event.target.value)}
-                />
-
-                <button
-                  type="submit"
-                  className="post-submit-button"
-                  disabled={isSubmitting}
-                >
-                  {isSubmitting ? "Creating..." : "Create post"}
-                </button>
-              </form>
-            </section>
+            <AddPostPanel
+              title={title}
+              setTitle={setTitle}
+              excerpt={excerpt}
+              setExcerpt={setExcerpt}
+              content={content}
+              setContent={setContent}
+              date={date}
+              setDate={setDate}
+              handleCreatePost={handleCreatePost}
+              isSubmitting={isSubmitting}
+            />
           ) : null}
 
           {activeTab === "my-posts" ? (
-            <section className="admin-posts-panel admin-content-panel">
-              <div className="admin-panel-heading">
-                <h2>My Posts</h2>
-                <p>Quick title list from Firestore.</p>
-              </div>
-
-              {isPostsLoading ? (
-                <p className="login-status">Loading posts...</p>
-              ) : posts.length === 0 ? (
-                <p className="login-status">No posts yet.</p>
-              ) : (
-                <div className="admin-posts-list">
-                  {posts.map((post, index) => (
-                    <article key={post.id} className="admin-post-row">
-                      <span className="admin-post-index">
-                        {String(index + 1).padStart(2, "0")}
-                      </span>
-                      <p className="admin-post-title">{post.title}</p>
-                    </article>
-                  ))}
-                </div>
-              )}
-            </section>
+            <MyPostsPanel
+              isPostsLoading={isPostsLoading}
+              posts={posts}
+              handleDeletePost={handleDeletePost}
+            />
           ) : null}
         </div>
       </section>
