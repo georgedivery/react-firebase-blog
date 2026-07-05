@@ -41,6 +41,9 @@ function AdminPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [posts, setPosts] = useState([]);
   const [isPostsLoading, setIsPostsLoading] = useState(true);
+  const visibleTabs = user
+    ? adminTabs
+    : adminTabs.filter((tab) => tab.id === "info");
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
@@ -65,6 +68,14 @@ function AdminPage() {
 
     fetchPosts();
   }, []);
+
+  useEffect(() => {
+    const currentTabIsVisible = visibleTabs.some((tab) => tab.id === activeTab);
+
+    if (!currentTabIsVisible) {
+      setActiveTab("info");
+    }
+  }, [activeTab, visibleTabs]);
 
   const handleLogin = async (event) => {
     event.preventDefault();
@@ -144,7 +155,7 @@ function AdminPage() {
 
       <section className="admin-layout">
         <AdminSidebar
-          tabs={adminTabs}
+          tabs={visibleTabs}
           activeTab={activeTab}
           onTabChange={setActiveTab}
         />
